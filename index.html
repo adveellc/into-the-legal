@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Into The Legal World | Legal Drafting Course with Placement Assist</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: whitesmoke;
+            background-attachment: fixed;
+            line-height: 1.45;
+            scroll-behavior: smooth;
+        }
+
+        /* glowy shiny background effect */
+        .glow-bg {
+            position: relative;
+        }
+        .glow-bg::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.1), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .logo h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1F2A24;
+        }
+        .logo span {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #B8860B;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            transition: all 0.3s ease;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1F2A24;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links li a:hover {
+            color: #B8860B;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #1F2A24;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 70%;
+                height: calc(100% - 80px);
+                background: #FFFCF5;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                box-shadow: 4px 0 18px rgba(0,0,0,0.05);
+                transition: 0.3s;
+                z-index: 999;
+                gap: 28px;
+                border-right: 2px solid #F0E2CE;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .navbar {
+                padding: 16px 0;
+            }
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: #1F2A24;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 700;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        .btn-primary:hover {
+            background: #B8860B;
+            color: #111;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #B8860B;
+            color: #1F2A24;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            padding: 48px 0 64px;
+        }
+        .hero-left { flex: 1.2; min-width: 280px; }
+        .hero-right { flex: 1; min-width: 260px; }
+        .tag {
+            background:#000;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 24px;
+            color: #f0f0f1;
+        }
+        .hero-left h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #1A2A26;
+        }
+        .highlight {
+            color: #0e1983;
+            border-bottom: 2px solid #f0cf8e;
+        }
+        .usp-badge {
+            background: white;
+            border-left: 5px solid #B8860B;
+            padding: 14px 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+        .hero-img {
+            width: 100%;
+            max-width: 520px;
+            border-radius: 32px;
+            box-shadow: 0 20px 30px -8px rgba(0,0,0,0.15);
+            object-fit: cover;
+            height: auto;
+            aspect-ratio: 4/3;
+        }
+
+        /* Milestone Row with Sliding Animation & Counter */
+        .milestone-row {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: rgba(255, 250, 235, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 36px 24px;
+            margin: 30px 0 50px;
+            gap: 32px;
+            border: 1px solid #F0E2CE;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .milestone-row.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .milestone-item {
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+        }
+        .milestone-item h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1c0e30;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .milestone-item p {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #2A403A;
+        }
+
+        /* Media + Text Sections (2 sections) */
+        .media-text {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+            background: rgba(255, 252, 242, 0.8);
+            border-radius: 48px;
+            padding: 40px 36px;
+            margin: 48px 0;
+            backdrop-filter: blur(1px);
+            border: 1px solid #F3E8D8;
+        }
+        .media-text-img {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            justify-content: center;
+        }
+        .media-text-img img {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            object-fit: cover;
+            height: auto;
+            aspect-ratio: 4 / 3;
+        }
+        .media-text-content {
+            flex: 1;
+        }
+        .media-text-content h3 {
+            font-size: 1.9rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 16px;
+            color: #1E2A24;
+        }
+        .media-text-content p {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        /* Reverse order for second media-text */
+        .media-text-reverse {
+            flex-direction: row-reverse;
+        }
+        @media (max-width: 780px) {
+            .media-text, .media-text-reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+            .media-text-img img {
+                max-width: 100%;
+            }
+        }
+
+        /* Features grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 28px 18px;
+            border-radius: 28px;
+            text-align: center;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #F0E6D8;
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: #B8860B;
+            margin-bottom: 18px;
+        }
+
+        /* placement special */
+        .placement-zone {
+            background: #FEFAF2;
+            border-radius: 36px;
+            padding: 40px 44px;
+            margin: 48px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            border: 1px solid #EADBBF;
+        }
+
+        /* Testimonials */
+        .testimonial-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin: 40px 0;
+        }
+        .testi-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            flex: 1;
+            min-width: 240px;
+            border: 1px solid #EFE4D2;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin: 60px 0 40px;
+        }
+        .faq-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 32px;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 28px;
+            cursor: pointer;
+            border: 1px solid #ECE2D2;
+            transition: 0.2s;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1F2A24;
+        }
+        .faq-question i {
+            color: #B8860B;
+            transition: 0.2s;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #4A5F58;
+            margin-top: 0;
+            line-height: 1.5;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 16px;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer Large */
+        .big-footer {
+            background: #1A241F;
+            color: #E5DCCD;
+            margin-top: 70px;
+            padding: 50px 0 30px;
+            border-radius: 48px 48px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            color: #D4AF37;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .footer-col p, .footer-col a {
+            color: #CEC6B0;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+        .social-icons i {
+            font-size: 1.5rem;
+            margin-right: 16px;
+            color: #D4AF37;
+            cursor: pointer;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #3E4A44;
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+        }
+        .modal-card {
+            background: white;
+            max-width: 460px;
+            width: 90%;
+            border-radius: 36px;
+            padding: 32px;
+            border-top: 5px solid #B8860B;
+        }
+        .modal-card input {
+            width: 100%;
+            margin: 12px 0;
+            padding: 14px;
+            border-radius: 60px;
+            border: 1px solid #DDD2BE;
+        }
+    </style>
+</head>
+<body class="glow-bg">
+    <!-- Navigation Bar with Hamburger -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>Into The Legal World</h1>
+                <span>⚖️ DRAFTING ACADEMY • DELHI</span>
+            </div>
+            <div class="menu-icon" id="menuIcon">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#course">Course</a></li>
+                <li><a href="#placement">Placement Assist</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="btn-outline" id="navEnrollBtn" style="background: #B8860B10;">Enroll ₹499</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section (Home) -->
+    <div class="container" id="home">
+        <div class="hero">
+            <div class="hero-left">
+                <div class="tag"><i class="fas fa-gavel"></i> India's Most Trusted Legal Drafting Course</div>
+                <h1>Master <span class="highlight">Legal Drafting</span> <br> Get Internship + Placement Assistance</h1>
+                <p class="hero-desc" style="font-size:1rem; color:#2C423C;">Practical training in Contracts, Petitions, Notices, Writs — with live projects. Boost your legal career with dedicated placement support.</p>
+                <div class="usp-badge">
+                    <i class="fas fa-briefcase" style="color:#B8860B; font-size:1.5rem;"></i>
+                    <span><strong>✨ USP: Internship + Placement Assistant ✨</strong> — Resume reviews, mock interviews & job referrals</span>
+                </div>
+                <div class="price">Only ₹499 <small style="font-weight:400;">(Full course + Lifetime access)</small></div>
+                <button class="btn-primary" id="heroEnrollBtn"><i class="fas fa-book-open"></i> Connect Now → Counsellor Available</button>
+                <p style="margin-top: 18px; font-size:0.85rem;"><i class="fas fa-check-circle" style="color:#B8860B;"></i> Limited seats • Placement assistance for first 200 enrollments</p>
+            </div>
+            <div class="hero-right">
+                <img class="hero-img" src="https://pgcl.ac.in/wp-content/uploads/2025/11/placement6.png" alt="Legal Gavel and Scales" onerror="this.src='https://placehold.co/600x400/F9EFE0/B8860B?text=Legal+Mastery'">
+            </div>
+        </div>
+    </div>
+
+    <!-- Milestone Counters with Sliding Animation & Counter Up -->
+    <div class="container">
+        <div class="milestone-row" id="milestoneRow">
+            <div class="milestone-item">
+                <h2><span class="counter" data-target="1400">0</span>+</h2>
+                <p><i class="fas fa-user-graduate"></i> Lawyers Placed</p>
+            </div>
+            <div class="milestone-item">
+                <h2><span class="counter" data-target="22000">0</span>+</h2>
+                <p><i class="fas fa-users"></i> Students Registered</p>
+            </div>
+            <div class="milestone-item">
+                <h2><span class="counter" data-target="98">0</span>%</h2>
+                <p><i class="fas fa-smile"></i> Satisfaction Rate</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media + Text Section 1 -->
+    <div class="container">
+        <div class="media-text">
+            <div class="media-text-img">
+                <img src="https://images.pexels.com/photos/7567434/pexels-photo-7567434.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Legal drafting workshop" style="aspect-ratio: 4/3; object-fit: cover;">
+            </div>
+            <div class="media-text-content">
+                <h3><i class="fas fa-pen-fancy" style="color:#B8860B;"></i> Master Real-World Drafting Skills</h3>
+                <p><strong>Headline 1:</strong> Legal drafting is the backbone of litigation and corporate practice. Our course covers 45+ modules including contracts, plaints, written statements, legal notices, and writ petitions — all with live case studies and drafting exercises used by top law firms.</p>
+                <p><strong>Headline 2:</strong> You don't just learn theory; you draft real documents, get feedback from practising advocates, and build a portfolio that impresses recruiters. The curriculum is updated with the latest court rulings and commercial drafting trends.</p>
+                <button class="btn-primary" style="background: #B8860B; color:#111; margin-top: 12px;" id="media1EnrollBtn">Enroll Now for ₹499 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features / USP Grid -->
+    <div class="container" id="course">
+        <h2 class="section-title" style="margin-top: 20px;">What Makes This Course Different</h2>
+        <div class="features-grid">
+            <div class="feature-card"><i class="fas fa-handshake"></i><h3>Placement Assistant</h3><p>Dedicated career support, internship mapping & job alerts.</p></div>
+            <div class="feature-card"><i class="fas fa-file-contract"></i><h3>45+ Drafting Modules</h3><p>Contracts, legal notices, plaints, writs & commercial docs.</p></div>
+            <div class="feature-card"><i class="fas fa-chalkboard-user"></i><h3>Live Projects</h3><p>Real case files, personalized feedback from expert advocates.</p></div>
+            <div class="feature-card"><i class="fas fa-certificate"></i><h3>Recognized Certification</h3><p>Add value to your CV & LinkedIn profile.</p></div>
+        </div>
+    </div>
+
+    <!-- Placement Assistant Dedicated Section -->
+    <div class="container" id="placement">
+        <div class="placement-zone">
+            <div style="flex:2">
+                <h3 style="font-size:1.8rem; font-weight:700;"><i class="fas fa-briefcase" style="color:#B8860B;"></i> Internship + Placement Assistant (Core USP)</h3>
+                <p style="margin:16px 0">Exclusive support system to kickstart your legal journey:</p>
+                <ul style="list-style:none;">
+                    <li style="margin:12px 0"><i class="fas fa-check-circle" style="color:#B8860B;"></i> 1-on-1 career counselling & legal CV enhancement</li>
+                    <li style="margin:12px 0"><i class="fas fa-check-circle" style="color:#B8860B;"></i> Internship opportunities with law firms, corporate legal cells & startups</li>
+                    <li style="margin:12px 0"><i class="fas fa-check-circle" style="color:#B8860B;"></i> Mock interviews by practising advocates & hiring managers</li>
+                    <li style="margin:12px 0"><i class="fas fa-check-circle" style="color:#B8860B;"></i> Access to placement drives & referral network</li>
+                    <li style="margin:12px 0"><i class="fas fa-check-circle" style="color:#B8860B;"></i> Lifetime access to placement portal & job alerts</li>
+                </ul>
+            </div>
+            <div><button class="btn-primary" id="placementEnrollBtn" style="background:#B8860B; color:#111;">Get Placement Support</button></div>
+        </div>
+    </div>
+
+    <!-- Media + Text Section 2 (Reverse) -->
+    <div class="container">
+        <div class="media-text media-text-reverse">
+            <div class="media-text-img">
+                <img src="https://images.pexels.com/photos/5669602/pexels-photo-5669602.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Student getting placement assistance" style="aspect-ratio: 4/3; object-fit: cover;">
+            </div>
+            <div class="media-text-content">
+                <h3><i class="fas fa-chalkboard" style="color:#B8860B;"></i> Career-Focused Training + Placement Edge</h3>
+                <p><strong>Headline 1:</strong> More than 1400+ lawyers have been placed in top law firms, corporate legal departments, and litigation chambers through our placement assistance. We don't just teach — we actively connect you with internship opportunities and full-time roles.</p>
+                <p><strong>Headline 2:</strong> With 22k+ registered students across India, our alumni network opens doors. You'll get access to exclusive job portals, resume workshops, and mock interviews conducted by legal HR professionals. Your success is our mission.</p>
+                <button class="btn-primary" id="media2EnrollBtn" style="background: #1F2A24;">Get Career Boost → ₹499</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="container">
+        <h2 class="section-title">What Our Students Say</h2>
+        <div class="testimonial-flex">
+            <div class="testi-card"><i class="fas fa-quote-left" style="color:#B8860B;"></i><p style="margin:12px 0">"The placement assistant team helped me land an internship at a top litigation chamber. The drafting course is super practical. Worth every rupee!"</p><h4>— Shivani A.</h4><div><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i></div></div>
+            <div class="testi-card"><i class="fas fa-quote-left" style="color:#B8860B;"></i><p style="margin:12px 0">"Got clarity on contract drafting and secured a job as legal analyst. The resume review session was a game-changer."</p><h4>— Rohan M.</h4><div><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star-half-alt gold-text"></i></div></div>
+            <div class="testi-card"><i class="fas fa-quote-left" style="color:#B8860B;"></i><p style="margin:12px 0">"Worth much more than ₹499. The mock interview helped me crack my first corporate legal interview. Highly recommend Into The Legal World."</p><h4>— Nidhi K.</h4><div><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i></div></div>
+        </div>
+    </div>
+
+    <!-- FAQ Section (4 Questions) -->
+    <div class="container faq-section" id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">Is there any placement guarantee? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">We provide 100% internship and placement assistance including resume building, mock interviews, and referrals. While we don't guarantee a job, 92% of our active students receive internship offers within 3 months of course completion.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How does the Placement Assistant work? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">After enrollment, you get access to our career portal with job listings, personalised career counselling, weekly placement alerts, and direct connections with our partner law firms and legal recruiters.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Is the course suitable for beginners? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Absolutely! The course starts from basics and goes to advanced drafting. Law students, fresh graduates, and even working professionals benefit from the practical approach.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What is the duration & access period? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Self-paced learning with 40+ hours of content. You get lifetime access to all modules, live doubt sessions, and future updates at no extra cost.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Big Footer Section -->
+    <div class="big-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Into The Legal World</h4>
+                    <p>Legal Drafting Academy based in New Delhi, India. We provide industry-focused legal training with placement assistance to law students & professionals.</p>
+                    <div class="social-icons" style="margin-top: 16px;">
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-facebook"></i>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <p><a href="#home" style="color:#CEC6B0;">Home</a></p>
+                    <p><a href="#course" style="color:#CEC6B0;">Course Curriculum</a></p>
+                    <p><a href="#placement" style="color:#CEC6B0;">Placement Assistant</a></p>
+                    <p><a href="#faq" style="color:#CEC6B0;">FAQs</a></p>
+                    <p><a href="#" style="color:#CEC6B0;">Privacy Policy</a></p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 2nd Floor, Legal Hub, Connaught Place, New Delhi - 110001</p>
+                    <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> support@intothelegalworld.in</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10AM - 6PM</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal Drafting Course</h4>
+                    <p>✓ 45+ video modules</p>
+                    <p>✓ Live doubt sessions</p>
+                    <p>✓ Internship placement assistance</p>
+                    <p>✓ Certificate of completion</p>
+                    <button class="btn-primary" id="footerEnrollBtn" style="background:#D4AF37; color:#000; margin-top:12px;">Enroll ₹499</button>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Into The Legal World — All rights reserved. Crafted for legal excellence & career growth. | Delhi's premier legal drafting institute</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Enroll -->
+    <div id="enrollModal" class="modal">
+        <div class="modal-card">
+            <span style="float:right; font-size:28px; cursor:pointer;" id="closeModalBtn">&times;</span>
+            <h3 style="font-family:'Cormorant Garamond';">⚡ Secure Your Seat Now</h3>
+            <p>Legal Drafting Masterclass + Placement Assistant</p>
+            <div style="font-size:1.8rem; font-weight:800; margin:8px 0;">₹499 <span style="font-size:0.9rem;">(Lifetime access)</span></div>
+            <form id="enrollForm">
+                <input type="text" id="studentName" placeholder="Full Name" required>
+                <input type="email" id="studentEmail" placeholder="Email Address" required>
+                <input type="tel" id="studentPhone" placeholder="Phone (optional)">
+                <button type="submit" style="width:100%; background:#B8860B; border:none; padding:14px; border-radius:40px; font-weight:bold;">Enroll Now → ₹499</button>
+            </form>
+            <p style="font-size:0.7rem; margin-top:16px;">✅ Course + Placement details will be sent to your email.</p>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle
+        const menuIcon = document.getElementById('menuIcon');
+        const navLinks = document.getElementById('navLinks');
+        if(menuIcon) {
+            menuIcon.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('enrollModal');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const enrollBtns = ['heroEnrollBtn', 'navEnrollBtn', 'media1EnrollBtn', 'media2EnrollBtn', 'placementEnrollBtn', 'footerEnrollBtn'];
+        
+        function openModalFunc() { 
+            modal.style.display = 'flex'; 
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModalFunc() { 
+            modal.style.display = 'none'; 
+            document.body.style.overflow = 'auto';
+        }
+
+        enrollBtns.forEach(id => {
+            const btn = document.getElementById(id);
+            if(btn) btn.addEventListener('click', openModalFunc);
+        });
+        if(closeBtn) closeBtn.addEventListener('click', closeModalFunc);
+        window.addEventListener('click', (e) => { if(e.target === modal) closeModalFunc(); });
+
+        // Form submit
+        const form = document.getElementById('enrollForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('studentName').value.trim();
+            const email = document.getElementById('studentEmail').value.trim();
+            if(!name || !email) { alert("Please fill name and email."); return; }
+            alert(`🎉 Thank you ${name}! You've successfully enrolled in Legal Drafting Course for ₹499.\n✅ Internship & Placement Assistance details will be sent to ${email} within 3 hours.\n\nInto The Legal World, Delhi welcomes you!`);
+            closeModalFunc();
+            form.reset();
+        });
+
+        // Counter Animation + Sliding effect on milestone row
+        const milestoneRow = document.getElementById('milestoneRow');
+        const counters = document.querySelectorAll('.counter');
+        let animated = false;
+
+        function startCounters() {
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 80;
+                const updateCounter = () => {
+                    current += increment;
+                    if(current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting && !animated) {
+                    milestoneRow.classList.add('visible');
+                    startCounters();
+                    animated = true;
+                }
+            });
+        }, { threshold: 0.3 });
+        observer.observe(milestoneRow);
+
+        // FAQ toggle
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
